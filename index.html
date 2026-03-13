@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday My Love ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ff4d6d,#ff9a9e,#ffc3a0);
+background-size:400% 400%;
+animation:bg 12s infinite alternate;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+@keyframes bg{
+0%{background-position:0%}
+100%{background-position:100%}
+}
+
+.container{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+/* glowing title */
+
+.title{
+font-size:60px;
+text-shadow:0 0 20px white;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px white;}
+to{ text-shadow:0 0 35px red;}
+}
+
+/* button */
+
+button{
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4d6d;
+cursor:pointer;
+margin-top:20px;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* love letter */
+
+#letter{
+margin-top:25px;
+font-size:22px;
+width:350px;
+min-height:60px;
+}
+
+/* gallery */
+
+.gallery{
+margin-top:25px;
+width:350px;
+height:220px;
+overflow:hidden;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.gallery img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* floating hearts */
+
+.heart{
+position:fixed;
+bottom:-20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-100vh);}
+}
+
+/* fireworks */
+
+.firework{
+position:fixed;
+width:6px;
+height:6px;
+background:white;
+border-radius:50%;
+animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+0%{transform:scale(1);}
+100%{transform:scale(15);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 class="title">🎂 Happy Birthday chellakuttyy😽🤗❤️</h1>
+
+<button onclick="startLove()">Open My Heart 💌</button>
+
+<div id="letter"></div>
+
+<div class="gallery">
+<img id="photo" src="photo1.jpg">
+</div>
+
+<br>
+
+<button onclick="playMusic()">Play Our Song 🎵</button>
+
+<audio id="music" src="song.mp3"></audio>
+
+</div>
+
+<script>
+
+/* typing love letter */
+
+let text="You are my happiness, my smile, my heart and my forever love. I am lucky to have you in my life ❤️";
+let i=0;
+
+function startLove(){
+
+setInterval(function(){
+
+if(i<text.length){
+document.getElementById("letter").innerHTML+=text.charAt(i);
+i++;
+}
+
+},70);
+
+fireworks();
+
+}
+
+/* fireworks effect */
+
+function fireworks(){
+
+setInterval(()=>{
+
+let fw=document.createElement("div");
+
+fw.className="firework";
+fw.style.left=Math.random()*100+"vw";
+fw.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(fw);
+
+setTimeout(()=>fw.remove(),1000);
+
+},500);
+
+}
+
+/* floating hearts */
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+},300);
+
+/* music */
+
+function playMusic(){
+document.getElementById("music").play();
+}
+
+/* photo slider */
+
+let photos=["IMG_20240623_175118.jpg.jpeg","IMG_20250822_094628.jpg.jpeg","IMG_20250914_133536.jpg.jpeg","IMG_20260301_105806.jpg.jpeg"];
+let index=0;
+
+setInterval(()=>{
+
+index++;
+
+if(index>=photos.length){
+index=0;
+}
+
+document.getElementById("photo").src=photos[index];
+
+},3000);
+
+</script>
+
+</body>
+</html>
+```
